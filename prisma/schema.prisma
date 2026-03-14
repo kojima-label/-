@@ -1,0 +1,28 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model Employee {
+  id        String   @id @default(cuid())
+  name      String
+  createdAt DateTime @default(now())
+  records   AttendanceRecord[]
+}
+
+model AttendanceRecord {
+  id         String    @id @default(cuid())
+  employeeId String
+  employee   Employee  @relation(fields: [employeeId], references: [id])
+  clockIn    DateTime
+  clockOut   DateTime?
+  note       String?
+  createdAt  DateTime  @default(now())
+
+  @@index([employeeId])
+  @@index([clockIn])
+}
